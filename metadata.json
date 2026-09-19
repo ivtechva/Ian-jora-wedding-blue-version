@@ -1,0 +1,8 @@
+{
+  "name": "Ian & Joradyl Wedding",
+  "description": "A wedding celebration website for Ian Valenzuela and Joradyl Candia on February 6, 2027, featuring garden-themed details, schedule, entourage, venue, attire guide, and RSVP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
