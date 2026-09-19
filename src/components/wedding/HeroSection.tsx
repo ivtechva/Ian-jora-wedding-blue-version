@@ -80,7 +80,7 @@ const HeroSection = () => {
         console.warn(e);
       }
     }
-    return 54;
+    return 54; // 54% precisely aligns Ian & Joradyl's faces in center view
   });
 
   const [textLayout] = useState<"bottom" | "center">(() => {
@@ -92,7 +92,7 @@ const HeroSection = () => {
         console.warn(e);
       }
     }
-    return "bottom";
+    return "bottom"; // "bottom" preserves unobstructed visibility of their faces
   });
 
   useEffect(() => {
@@ -122,7 +122,7 @@ const HeroSection = () => {
           alt="Ian and Joradyl wedding backdrop"
           style={{
             objectPosition: customPhoto ? `50% ${photoPosY}%` : "center center",
-            transform: customPhoto ? "scale(1.38)" : "none",
+            transform: "scale(1.38)",
             transformOrigin: "center 52%",
           }}
           className="w-full h-full object-cover transition-all duration-300 ease-out"
@@ -130,9 +130,13 @@ const HeroSection = () => {
 
         {/* Contrast & Vignette Scrims */}
         {customPhoto ? (
-          <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+          <>
+            {/* Ultra subtle gradient at the very bottom so the card floats cleanly without dimming the real photo */}
+            <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+          </>
         ) : (
           <>
+            {/* Subtle ambient tint for default illustration */}
             <div className="absolute inset-0 bg-[#1e3448]/15 mix-blend-multiply" />
             <div className="absolute inset-0 bg-gradient-to-b from-forest/25 via-transparent to-forest/35" />
           </>
@@ -142,12 +146,15 @@ const HeroSection = () => {
       {/* Delicate Fluttering Butterflies (Only on original illustrated backdrop) */}
       {!customPhoto && (
         <div className="absolute inset-0 pointer-events-none z-[2] overflow-hidden">
+          {/* Top Left Arch Butterfly */}
           <div className="absolute top-[10%] left-[8%] md:left-[16%] animate-butterfly-1">
             <Butterfly size={30} color="#b8d5f2" secondaryColor="#6791b8" />
           </div>
+          {/* Top Right Arch Butterfly */}
           <div className="absolute top-[12%] right-[10%] md:right-[18%] animate-butterfly-2">
             <Butterfly size={26} color="#9ec2e6" secondaryColor="#537b9f" />
           </div>
+          {/* Upper Center Flutter */}
           <div className="absolute top-[6%] left-[52%] animate-butterfly-1 opacity-90">
             <Butterfly size={20} color="#f4e7c5" secondaryColor="#d8c18c" />
           </div>
@@ -156,6 +163,7 @@ const HeroSection = () => {
 
       {/* Content Layout */}
       {customPhoto && textLayout === "bottom" ? (
+        /* Bottom Card Layout: Fully uncovers Ian & Joradyl's faces and the floral arch */
         <div className="relative z-10 w-full min-h-screen flex flex-col justify-end items-center pb-8 pt-24 px-4 pointer-events-none">
           <div className="pointer-events-auto text-center px-6 py-6 md:px-10 md:py-8 bg-[#122334]/85 backdrop-blur-md border border-white/20 rounded-2xl shadow-2xl animate-fade-in-up max-w-3xl w-full mx-4">
             <p className="text-[#b8d5f2] font-serif text-xs md:text-sm tracking-[0.3em] uppercase mb-2">
@@ -170,6 +178,7 @@ const HeroSection = () => {
               are getting married • February 6, 2027 • Saturday • 1:30 PM
             </p>
 
+            {/* Compact Countdown */}
             <div className="flex justify-center gap-2.5 md:gap-5 mb-5">
               {[
                 { value: timeLeft.days, label: "Days" },
@@ -198,6 +207,7 @@ const HeroSection = () => {
           </div>
         </div>
       ) : (
+        /* Classic Center Layout */
         <div className="relative z-10 text-center px-6 py-10 md:px-12 md:py-14 animate-fade-in-up max-w-3xl mx-4">
           <p className="text-warm-white/90 font-serif text-lg md:text-xl tracking-[0.3em] uppercase mb-4">
             Together with their families
@@ -223,6 +233,7 @@ const HeroSection = () => {
             February 6, 2027 • Saturday • 1:30 PM
           </p>
 
+          {/* Countdown */}
           <div className="flex justify-center gap-4 md:gap-8 mb-10">
             {[
               { value: timeLeft.days, label: "Days" },
