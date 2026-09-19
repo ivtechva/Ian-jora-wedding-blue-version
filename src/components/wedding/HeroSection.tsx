@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import heroImage from "@/assets/hero-garden.jpg";
+import heroImage from "@/assets/taiwan.jpg";
 import floralDivider from "@/assets/floral-divider.png";
 
 const WEDDING_DATE = new Date("2027-02-06T13:30:00");
