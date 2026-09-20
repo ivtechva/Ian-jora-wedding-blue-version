@@ -11,12 +11,14 @@ import FAQSection from "@/components/wedding/FAQSection";
 import RsvpSection from "@/components/wedding/RsvpSection";
 import Footer from "@/components/wedding/Footer";
 import EnvelopeIntro from "@/components/wedding/EnvelopeIntro";
+import ButterfliesAndFairies from "@/components/wedding/ButterfliesAndFairies";
 
 const Index = () => {
   const [opened, setOpened] = useState(false);
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background relative">
+      <ButterfliesAndFairies />
       {!opened && <EnvelopeIntro onOpen={() => setOpened(true)} />}
       <HeroSection />
       <WeddingDetails />

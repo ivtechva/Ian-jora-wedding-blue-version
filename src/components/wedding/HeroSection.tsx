@@ -131,6 +131,14 @@ const HeroSection = () => {
         {/* Ambient tint and bottom vignette so text is always crisp and readable */}
         <div className="absolute inset-0 bg-black/25 pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
+
+        {/* Delicate Fluttering Butterflies in Hero */}
+        <div className="absolute top-10 left-6 md:left-14 pointer-events-none z-10 animate-butterfly-1 opacity-85">
+          <Butterfly size={32} color="#b8d5f2" secondaryColor="#6791b8" />
+        </div>
+        <div className="absolute top-16 right-6 md:right-16 pointer-events-none z-10 animate-butterfly-2 opacity-85">
+          <Butterfly size={26} color="#fef08a" secondaryColor="#9ec2e6" />
+        </div>
       </div>
 
       {/* Content Layout */}
