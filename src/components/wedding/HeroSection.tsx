@@ -115,54 +115,26 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
+      {/* Background Image: Real Couple Photo */}
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={customPhoto || heroImage}
           alt="Ian and Joradyl wedding backdrop"
           style={{
-            objectPosition: customPhoto ? `50% ${photoPosY}%` : "center center",
-            transform: "scale(1.38)",
-            transformOrigin: "center 52%",
+            objectPosition: `50% ${photoPosY}%`,
+            transform: "scale(1.2)",
+            transformOrigin: "center 50%",
           }}
           className="w-full h-full object-cover transition-all duration-300 ease-out"
         />
 
-        {/* Contrast & Vignette Scrims */}
-        {customPhoto ? (
-          <>
-            {/* Ultra subtle gradient at the very bottom so the card floats cleanly without dimming the real photo */}
-            <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-          </>
-        ) : (
-          <>
-            {/* Subtle ambient tint for default illustration */}
-            <div className="absolute inset-0 bg-[#1e3448]/15 mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-b from-forest/25 via-transparent to-forest/35" />
-          </>
-        )}
+        {/* Ambient tint and bottom vignette so text is always crisp and readable */}
+        <div className="absolute inset-0 bg-black/25 pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-96 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />
       </div>
 
-      {/* Delicate Fluttering Butterflies (Only on original illustrated backdrop) */}
-      {!customPhoto && (
-        <div className="absolute inset-0 pointer-events-none z-[2] overflow-hidden">
-          {/* Top Left Arch Butterfly */}
-          <div className="absolute top-[10%] left-[8%] md:left-[16%] animate-butterfly-1">
-            <Butterfly size={30} color="#b8d5f2" secondaryColor="#6791b8" />
-          </div>
-          {/* Top Right Arch Butterfly */}
-          <div className="absolute top-[12%] right-[10%] md:right-[18%] animate-butterfly-2">
-            <Butterfly size={26} color="#9ec2e6" secondaryColor="#537b9f" />
-          </div>
-          {/* Upper Center Flutter */}
-          <div className="absolute top-[6%] left-[52%] animate-butterfly-1 opacity-90">
-            <Butterfly size={20} color="#f4e7c5" secondaryColor="#d8c18c" />
-          </div>
-        </div>
-      )}
-
       {/* Content Layout */}
-      {customPhoto && textLayout === "bottom" ? (
+      {textLayout === "bottom" ? (
         /* Bottom Card Layout: Fully uncovers Ian & Joradyl's faces and the floral arch */
         <div className="relative z-10 w-full min-h-screen flex flex-col justify-end items-center pb-8 pt-24 px-4 pointer-events-none">
           <div className="pointer-events-auto text-center px-6 py-6 md:px-10 md:py-8 bg-[#122334]/85 backdrop-blur-md border border-white/20 rounded-2xl shadow-2xl animate-fade-in-up max-w-3xl w-full mx-4">
