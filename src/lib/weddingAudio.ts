@@ -1,0 +1,227 @@
+// Dedicated Wedding Audio Engine - Bulletproof Force Play
+
+export interface AudioTrack {
+  id: string;
+  title: string;
+  artist: string;
+  src: string;
+  type: "preset" | "custom";
+}
+
+export const WEDDING_TRACKS: AudioTrack[] = [
+  {
+    id: "on-this-day",
+    title: "On This Day",
+    artist: "David Pomeranz (Wedding Song)",
+    src: "/audio/on-this-day.mp3",
+    type: "preset",
+  },
+  {
+    id: "canon-in-d",
+    title: "Canon in D Major",
+    artist: "Johann Pachelbel (Wedding Classic)",
+    src: "/audio/canon-in-d.mp3",
+    type: "preset",
+  },
+  {
+    id: "clair-de-lune",
+    title: "Clair de Lune",
+    artist: "Claude Debussy (Romantic Piano)",
+    src: "/audio/clair-de-lune.mp3",
+    type: "preset",
+  },
+];
+
+type AudioListener = () => void;
+
+class WeddingAudioController {
+  private audio: HTMLAudioElement | null = null;
+  private currentTrack: AudioTrack = WEDDING_TRACKS[0];
+  private isPlaying: boolean = false;
+  private volume: number = 0.85;
+  private isMuted: boolean = false;
+  private listeners: Set<AudioListener> = new Set();
+  private userInteracted: boolean = false;
+  private playbackBlocked: boolean = false;
+  private audioContext: AudioContext | null = null;
+
+  constructor() {
+    if (typeof window !== "undefined") {
+      this.initAudio();
+      this.setupGlobalGestures();
+    }
+  }
+
+  private initAudio() {
+    if (this.audio) return;
+
+    // Check localStorage for saved track
+    try {
+      const saved = localStorage.getItem("wedding_music_track_v3");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.src) {
+          this.currentTrack = parsed;
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    const audio = new Audio();
+    audio.src = this.currentTrack.src;
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = this.isMuted ? 0 : this.volume;
+
+    audio.addEventListener("play", () => {
+      this.isPlaying = true;
+      this.playbackBlocked = false;
+      this.notify();
+    });
+
+    audio.addEventListener("pause", () => {
+      this.isPlaying = false;
+      this.notify();
+    });
+
+    audio.addEventListener("error", () => {
+      // Fallback to root /wedding-song.mp3 if /audio/on-this-day.mp3 failed
+      if (audio.src.includes("/audio/on-this-day.mp3")) {
+        audio.src = "/wedding-song.mp3";
+        audio.load();
+        if (this.userInteracted) {
+          audio.play().catch(() => {});
+        }
+      }
+    });
+
+    this.audio = audio;
+  }
+
+  private setupGlobalGestures() {
+    const unlockAndPlay = () => {
+      this.userInteracted = true;
+      this.unlockWebAudio();
+      if (!this.isPlaying) {
+        this.forcePlay();
+      }
+    };
+
+    // Listen for any user gesture anywhere on the window
+    window.addEventListener("click", unlockAndPlay, { capture: true, passive: true });
+    window.addEventListener("touchstart", unlockAndPlay, { capture: true, passive: true });
+    window.addEventListener("pointerdown", unlockAndPlay, { capture: true, passive: true });
+    window.addEventListener("keydown", unlockAndPlay, { capture: true, passive: true });
+  }
+
+  private unlockWebAudio() {
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx && !this.audioContext) {
+        this.audioContext = new AudioCtx();
+      }
+      if (this.audioContext && this.audioContext.state === "suspended") {
+        this.audioContext.resume();
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  public subscribe(listener: AudioListener): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  private notify() {
+    this.listeners.forEach((listener) => listener());
+  }
+
+  public forcePlay(): Promise<void> {
+    this.userInteracted = true;
+    this.initAudio();
+    this.unlockWebAudio();
+
+    if (!this.audio) return Promise.resolve();
+
+    this.audio.volume = this.isMuted ? 0 : this.volume;
+    
+    return this.audio
+      .play()
+      .then(() => {
+        this.isPlaying = true;
+        this.playbackBlocked = false;
+        this.notify();
+      })
+      .catch((err) => {
+        console.warn("Audio play blocked by browser, awaiting direct gesture:", err);
+        this.playbackBlocked = true;
+        this.isPlaying = false;
+        this.notify();
+      });
+  }
+
+  public pause() {
+    if (this.audio) {
+      this.audio.pause();
+      this.isPlaying = false;
+      this.notify();
+    }
+  }
+
+  public togglePlay() {
+    if (this.isPlaying) {
+      this.pause();
+    } else {
+      this.forcePlay();
+    }
+  }
+
+  public setVolume(vol: number) {
+    this.volume = Math.max(0, Math.min(1, vol));
+    if (this.audio) {
+      this.audio.volume = this.isMuted ? 0 : this.volume;
+    }
+    this.notify();
+  }
+
+  public toggleMute() {
+    this.isMuted = !this.isMuted;
+    if (this.audio) {
+      this.audio.volume = this.isMuted ? 0 : this.volume;
+    }
+    this.notify();
+  }
+
+  public setTrack(track: AudioTrack) {
+    this.currentTrack = track;
+    try {
+      localStorage.setItem("wedding_music_track_v3", JSON.stringify(track));
+    } catch {
+      // ignore
+    }
+
+    if (this.audio) {
+      this.audio.src = track.src;
+      this.audio.load();
+      if (this.isPlaying || this.userInteracted) {
+        this.forcePlay();
+      }
+    }
+    this.notify();
+  }
+
+  public getState() {
+    return {
+      isPlaying: this.isPlaying,
+      volume: this.volume,
+      isMuted: this.isMuted,
+      currentTrack: this.currentTrack,
+      playbackBlocked: this.playbackBlocked,
+      hasInteracted: this.userInteracted,
+    };
+  }
+}
+
+export const weddingAudio = new WeddingAudioController();

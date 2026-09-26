@@ -12,6 +12,7 @@ import RsvpSection from "@/components/wedding/RsvpSection";
 import Footer from "@/components/wedding/Footer";
 import EnvelopeIntro from "@/components/wedding/EnvelopeIntro";
 import ButterfliesAndFairies from "@/components/wedding/ButterfliesAndFairies";
+import MusicPlayer from "@/components/wedding/MusicPlayer";
 
 const Index = () => {
   const [opened, setOpened] = useState(false);
@@ -19,6 +20,7 @@ const Index = () => {
   return (
     <main className="min-h-screen bg-background relative">
       <ButterfliesAndFairies />
+      <MusicPlayer autoPlayTrigger={opened} />
       {!opened && <EnvelopeIntro onOpen={() => setOpened(true)} />}
       <HeroSection />
       <WeddingDetails />
