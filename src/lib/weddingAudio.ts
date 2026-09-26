@@ -1,4 +1,4 @@
-// Dedicated Wedding Audio Engine - Bulletproof Force Play
+// Dedicated Wedding Audio Engine - Bulletproof Force Play & Continuous 2-Song Loop
 
 export interface AudioTrack {
   id: string;
@@ -8,25 +8,30 @@ export interface AudioTrack {
   type: "preset" | "custom";
 }
 
+// Primary Wedding Playlist (loops continuously: Song 1 -> Song 2 -> Song 1 -> ...)
 export const WEDDING_TRACKS: AudioTrack[] = [
   {
     id: "on-this-day",
     title: "On This Day",
-    artist: "David Pomeranz (Wedding Song)",
+    artist: "David Pomeranz",
     src: "/audio/on-this-day.mp3",
     type: "preset",
   },
   {
     id: "a-thousand-years",
     title: "A Thousand Years",
-    artist: "Christina Perri (Wedding Love Song)",
+    artist: "Christina Perri",
     src: "/audio/a-thousand-years.mp3",
     type: "preset",
   },
+];
+
+// Optional Instrumental Classics
+export const ADDITIONAL_TRACKS: AudioTrack[] = [
   {
     id: "canon-in-d",
     title: "Canon in D Major",
-    artist: "Johann Pachelbel (Wedding Classic)",
+    artist: "Johann Pachelbel (Instrumental Classic)",
     src: "/audio/canon-in-d.mp3",
     type: "preset",
   },
@@ -77,7 +82,8 @@ class WeddingAudioController {
 
     const audio = new Audio();
     audio.src = this.currentTrack.src;
-    audio.loop = true;
+    // CRITICAL: audio.loop MUST be false so the native 'ended' event fires!
+    audio.loop = false;
     audio.preload = "auto";
     audio.volume = this.isMuted ? 0 : this.volume;
 
@@ -88,8 +94,17 @@ class WeddingAudioController {
     });
 
     audio.addEventListener("pause", () => {
-      this.isPlaying = false;
-      this.notify();
+      // When audio ends, ended will trigger nextTrack. If manually paused, isPlaying = false
+      if (!audio.ended) {
+        this.isPlaying = false;
+        this.notify();
+      }
+    });
+
+    // Auto-advance to next song in the 2-song loop when current song ends
+    audio.addEventListener("ended", () => {
+      console.log("Song finished. Proceeding to next song in wedding loop...");
+      this.nextTrack(true);
     });
 
     audio.addEventListener("error", () => {
@@ -124,7 +139,9 @@ class WeddingAudioController {
 
   private unlockWebAudio() {
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx && !this.audioContext) {
         this.audioContext = new AudioCtx();
       }
@@ -153,7 +170,7 @@ class WeddingAudioController {
     if (!this.audio) return Promise.resolve();
 
     this.audio.volume = this.isMuted ? 0 : this.volume;
-    
+
     return this.audio
       .play()
       .then(() => {
@@ -201,7 +218,7 @@ class WeddingAudioController {
     this.notify();
   }
 
-  public setTrack(track: AudioTrack) {
+  public setTrack(track: AudioTrack, autoPlay: boolean = true) {
     this.currentTrack = track;
     try {
       localStorage.setItem("wedding_music_track_v3", JSON.stringify(track));
@@ -210,22 +227,41 @@ class WeddingAudioController {
     }
 
     if (this.audio) {
+      try {
+        this.audio.currentTime = 0;
+      } catch {
+        // ignore
+      }
       this.audio.src = track.src;
       this.audio.load();
-      if (this.isPlaying || this.userInteracted) {
+      if (autoPlay || this.isPlaying || this.userInteracted) {
         this.forcePlay();
       }
     }
     this.notify();
   }
 
-  public nextTrack() {
+  // Cycles strictly through the 2-song wedding playlist (0 -> 1 -> 0 -> 1)
+  public nextTrack(autoPlay: boolean = true) {
     const currentIndex = WEDDING_TRACKS.findIndex((t) => t.id === this.currentTrack.id);
-    const nextIndex = (currentIndex + 1) % WEDDING_TRACKS.length;
-    this.setTrack(WEDDING_TRACKS[nextIndex]);
+    let nextIndex = 0;
+    if (currentIndex !== -1) {
+      nextIndex = (currentIndex + 1) % WEDDING_TRACKS.length;
+    }
+    this.setTrack(WEDDING_TRACKS[nextIndex], autoPlay);
+  }
+
+  public prevTrack(autoPlay: boolean = true) {
+    const currentIndex = WEDDING_TRACKS.findIndex((t) => t.id === this.currentTrack.id);
+    let prevIndex = 0;
+    if (currentIndex !== -1) {
+      prevIndex = (currentIndex - 1 + WEDDING_TRACKS.length) % WEDDING_TRACKS.length;
+    }
+    this.setTrack(WEDDING_TRACKS[prevIndex], autoPlay);
   }
 
   public getState() {
+    const weddingIndex = WEDDING_TRACKS.findIndex((t) => t.id === this.currentTrack.id);
     return {
       isPlaying: this.isPlaying,
       volume: this.volume,
@@ -233,6 +269,8 @@ class WeddingAudioController {
       currentTrack: this.currentTrack,
       playbackBlocked: this.playbackBlocked,
       hasInteracted: this.userInteracted,
+      trackIndex: weddingIndex !== -1 ? weddingIndex + 1 : null,
+      totalTracks: WEDDING_TRACKS.length,
     };
   }
 }

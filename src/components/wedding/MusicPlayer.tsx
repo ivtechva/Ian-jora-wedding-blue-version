@@ -12,6 +12,7 @@ import {
   Info,
   Radio,
   SkipForward,
+  Repeat,
 } from "lucide-react";
 import {
   Dialog,
@@ -22,7 +23,12 @@ import {
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Slider } from "@/components/ui/slider";
-import { weddingAudio, WEDDING_TRACKS, AudioTrack } from "@/lib/weddingAudio";
+import {
+  weddingAudio,
+  WEDDING_TRACKS,
+  ADDITIONAL_TRACKS,
+  AudioTrack,
+} from "@/lib/weddingAudio";
 
 interface MusicPlayerProps {
   autoPlayTrigger?: boolean;
@@ -221,9 +227,16 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
                 </span>
               )}
             </div>
-            <span className="text-[9px] text-white/70 truncate leading-tight">
-              {currentTrack.artist}
-            </span>
+            <div className="flex items-center gap-1.5 text-[9px] text-white/70 truncate leading-tight">
+              <span className="truncate">{currentTrack.artist}</span>
+              <span
+                className="text-amber-300 font-mono text-[8px] bg-amber-400/20 px-1 py-0.5 rounded flex items-center gap-0.5 shrink-0"
+                title="Continuous 2-song wedding loop"
+              >
+                <Repeat className="w-2.5 h-2.5 text-amber-300" />
+                {audioState.trackIndex ? `${audioState.trackIndex}/2` : "Loop"}
+              </span>
+            </div>
           </div>
 
           {/* Volume / Mute button */}
@@ -350,52 +363,96 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
             </TabsList>
 
             {/* TAB 1: Presets */}
-            <TabsContent value="presets" className="space-y-2 pt-2">
-              <p className="text-xs text-muted-foreground mb-1">
-                Active wedding songs (Tap any song to play immediately):
-              </p>
-              {WEDDING_TRACKS.map((track) => {
-                const isSelected = currentTrack.id === track.id;
-                return (
-                  <button
-                    key={track.id}
-                    onClick={() => handleSelectTrack(track)}
-                    className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-primary/10 border-primary text-primary font-medium shadow-sm"
-                        : "bg-white hover:bg-muted/40 border-border text-foreground"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                          isSelected
-                            ? "bg-primary text-white"
-                            : "bg-muted text-muted-foreground"
-                        }`}
-                      >
-                        <Disc3
-                          className={`w-4 h-4 ${
-                            isSelected && isPlaying ? "animate-spin-slow" : ""
+            <TabsContent value="presets" className="space-y-3 pt-2">
+              <div className="flex items-center justify-between text-xs px-0.5">
+                <span className="font-semibold text-foreground flex items-center gap-1.5">
+                  <Repeat className="w-3.5 h-3.5 text-primary" />
+                  Continuous 2-Song Wedding Loop:
+                </span>
+                <span className="text-[10px] bg-primary/10 text-primary font-medium px-2 py-0.5 rounded-full">
+                  Auto-loops 1 🔁 2
+                </span>
+              </div>
+
+              <div className="space-y-2">
+                {WEDDING_TRACKS.map((track, idx) => {
+                  const isSelected = currentTrack.id === track.id;
+                  return (
+                    <button
+                      key={track.id}
+                      onClick={() => handleSelectTrack(track)}
+                      className={`w-full flex items-center justify-between p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        isSelected
+                          ? "bg-primary/10 border-primary text-primary font-medium shadow-sm ring-1 ring-primary/30"
+                          : "bg-white hover:bg-muted/40 border-border text-foreground"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center font-serif text-xs font-bold ${
+                            isSelected
+                              ? "bg-primary text-white"
+                              : "bg-muted text-muted-foreground"
                           }`}
-                        />
-                      </div>
-                      <div>
-                        <div className="text-sm font-semibold">{track.title}</div>
-                        <div className="text-xs text-muted-foreground">
-                          {track.artist}
+                        >
+                          {isSelected && isPlaying ? (
+                            <Disc3 className="w-4 h-4 animate-spin-slow" />
+                          ) : (
+                            <span>{idx + 1}</span>
+                          )}
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold">{track.title}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {track.artist}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    {isSelected && (
-                      <div className="flex items-center gap-1.5 text-xs text-primary font-semibold">
-                        <Check className="w-4 h-4" />
-                        <span>Active</span>
+                      <div className="flex items-center gap-2">
+                        {isSelected ? (
+                          <div className="flex items-center gap-1 text-xs text-primary font-semibold">
+                            <Check className="w-4 h-4" />
+                            <span>Playing</span>
+                          </div>
+                        ) : (
+                          <span className="text-[10px] text-muted-foreground hover:text-foreground">
+                            Tap to play
+                          </span>
+                        )}
                       </div>
-                    )}
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Optional Classical Melodies */}
+              <div className="pt-2 border-t border-border mt-3">
+                <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block mb-2 px-0.5">
+                  Optional Classical Melodies
+                </span>
+                <div className="space-y-1.5">
+                  {ADDITIONAL_TRACKS.map((track) => {
+                    const isSelected = currentTrack.id === track.id;
+                    return (
+                      <button
+                        key={track.id}
+                        onClick={() => handleSelectTrack(track)}
+                        className={`w-full flex items-center justify-between p-2.5 rounded-lg border text-left transition-all cursor-pointer text-xs ${
+                          isSelected
+                            ? "bg-primary/10 border-primary text-primary font-medium"
+                            : "bg-white/80 hover:bg-muted/30 border-border/80 text-foreground"
+                        }`}
+                      >
+                        <div>
+                          <div className="font-medium">{track.title}</div>
+                          <div className="text-[11px] text-muted-foreground">{track.artist}</div>
+                        </div>
+                        {isSelected && <Check className="w-3.5 h-3.5 text-primary" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </TabsContent>
 
             {/* TAB 2: Info */}
@@ -403,10 +460,10 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
               <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 space-y-2">
                 <div className="flex items-center gap-1.5 font-semibold text-amber-900">
                   <Sparkles className="w-4 h-4 text-amber-600" />
-                  <span>Featured Wedding Melodies</span>
+                  <span>Continuous 2-Song Wedding Loop</span>
                 </div>
                 <p className="text-xs text-amber-800/90 leading-relaxed">
-                  Both <strong>&ldquo;On This Day&rdquo;</strong> (David Pomeranz) and <strong>&ldquo;A Thousand Years&rdquo;</strong> (Christina Perri) are built into your wedding website. Guests can listen seamlessly and switch songs anytime with the next button or track list!
+                  The player automatically plays <strong>&ldquo;On This Day&rdquo;</strong> (David Pomeranz), and as soon as it ends, immediately proceeds to <strong>&ldquo;A Thousand Years&rdquo;</strong> (Christina Perri). When that finishes, it loops back seamlessly so romantic music plays throughout your guests&rsquo; visit!
                 </p>
               </div>
 
