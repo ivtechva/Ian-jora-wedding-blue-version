@@ -11,6 +11,7 @@ import {
   Sparkles,
   Info,
   Radio,
+  SkipForward,
 } from "lucide-react";
 import {
   Dialog,
@@ -82,6 +83,11 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
   const handleToggleMute = (e: React.MouseEvent) => {
     e.stopPropagation();
     weddingAudio.toggleMute();
+  };
+
+  const handleNextTrack = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    weddingAudio.nextTrack();
   };
 
   const handleSelectTrack = (track: AudioTrack) => {
@@ -234,6 +240,16 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
             )}
           </button>
 
+          {/* Next Song Button */}
+          <button
+            onClick={handleNextTrack}
+            aria-label="Skip to next wedding track"
+            title="Next Track"
+            className="p-1 rounded-full text-white/80 hover:text-amber-200 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <SkipForward className="w-3.5 h-3.5" />
+          </button>
+
           {/* Settings / Change Song Button */}
           <button
             onClick={() => setIsSettingsOpen(true)}
@@ -384,13 +400,13 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
 
             {/* TAB 2: Info */}
             <TabsContent value="how-to" className="space-y-3 pt-2 text-sm">
-              <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5">
-                <div className="flex items-center gap-1.5 font-semibold text-amber-900 mb-1">
+              <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 space-y-2">
+                <div className="flex items-center gap-1.5 font-semibold text-amber-900">
                   <Sparkles className="w-4 h-4 text-amber-600" />
-                  <span>&ldquo;On This Day&rdquo; by David Pomeranz</span>
+                  <span>Featured Wedding Melodies</span>
                 </div>
                 <p className="text-xs text-amber-800/90 leading-relaxed">
-                  This song is bundled directly with your website and plays automatically as guests open the wax seal envelope on your invitation!
+                  Both <strong>&ldquo;On This Day&rdquo;</strong> (David Pomeranz) and <strong>&ldquo;A Thousand Years&rdquo;</strong> (Christina Perri) are built into your wedding website. Guests can listen seamlessly and switch songs anytime with the next button or track list!
                 </p>
               </div>
 

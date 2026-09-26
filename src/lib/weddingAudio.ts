@@ -17,6 +17,13 @@ export const WEDDING_TRACKS: AudioTrack[] = [
     type: "preset",
   },
   {
+    id: "a-thousand-years",
+    title: "A Thousand Years",
+    artist: "Christina Perri (Wedding Love Song)",
+    src: "/audio/a-thousand-years.mp3",
+    type: "preset",
+  },
+  {
     id: "canon-in-d",
     title: "Canon in D Major",
     artist: "Johann Pachelbel (Wedding Classic)",
@@ -210,6 +217,12 @@ class WeddingAudioController {
       }
     }
     this.notify();
+  }
+
+  public nextTrack() {
+    const currentIndex = WEDDING_TRACKS.findIndex((t) => t.id === this.currentTrack.id);
+    const nextIndex = (currentIndex + 1) % WEDDING_TRACKS.length;
+    this.setTrack(WEDDING_TRACKS[nextIndex]);
   }
 
   public getState() {
