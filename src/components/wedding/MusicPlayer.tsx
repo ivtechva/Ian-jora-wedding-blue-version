@@ -135,6 +135,12 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
 
   const { isPlaying, volume, isMuted, currentTrack } = audioState;
 
+  const formatTime = (secs: number) => {
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  };
+
   return (
     <>
       {/* Gentle Floating Notification if browser prevented autoplay */}
@@ -344,6 +350,39 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
                   }}
                   className="w-full"
                 />
+              </div>
+            </div>
+
+            {/* Song Timeline & Immediate Auto-Transition Test */}
+            <div className="pt-2 border-t border-border flex flex-col gap-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-primary truncate max-w-[170px]">
+                  {currentTrack.title}
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {formatTime(audioState.currentTime || 0)} / {formatTime(audioState.duration || 258)}
+                </span>
+              </div>
+              <Slider
+                value={[audioState.currentTime || 0]}
+                min={0}
+                max={audioState.duration || 258}
+                step={1}
+                onValueChange={(vals) => {
+                  weddingAudio.seek(vals[0]);
+                }}
+                className="w-full"
+              />
+              <div className="flex justify-end pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => weddingAudio.jumpNearEnd(5)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 border border-amber-300 text-[11px] font-semibold transition-all cursor-pointer shadow-xs"
+                  title="Fast-forward to the final 5 seconds to test that it automatically proceeds to the next song without clicking anything"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Test Auto-Switch (Jump to last 5s)</span>
+                </button>
               </div>
             </div>
           </div>
