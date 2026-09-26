@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { Calendar } from "lucide-react";
 import heroImage from "@/assets/taiwan.jpg";
 import floralDivider from "@/assets/floral-divider.png";
+import { GOOGLE_CALENDAR_URL } from "@/lib/calendar";
 
 const WEDDING_DATE = new Date("2027-02-06T13:30:00");
 
@@ -180,9 +182,16 @@ const HeroSection = () => {
             </div>
 
             <div className="flex justify-center">
-              <button className="bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-medium px-8 py-2.5 rounded-full transition-all duration-300 hover:shadow-elevated tracking-wide uppercase text-xs sm:text-sm cursor-pointer">
-                Save the Date
-              </button>
+              <a
+                href={GOOGLE_CALENDAR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Add to Google Calendar"
+                className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-medium px-8 py-2.5 rounded-full transition-all duration-300 hover:shadow-elevated tracking-wide uppercase text-xs sm:text-sm cursor-pointer shadow-md hover:scale-105 active:scale-95"
+              >
+                <Calendar className="w-4 h-4 shrink-0" />
+                <span>Save the Date</span>
+              </a>
             </div>
           </div>
         </div>
@@ -235,9 +244,16 @@ const HeroSection = () => {
           </div>
 
           <div className="flex justify-center">
-            <button className="bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-medium px-8 py-3 rounded-full transition-all duration-300 hover:shadow-elevated tracking-wide uppercase text-sm cursor-pointer">
-              Save the Date
-            </button>
+            <a
+              href={GOOGLE_CALENDAR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Add to Google Calendar"
+              className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-sans font-medium px-8 py-3 rounded-full transition-all duration-300 hover:shadow-elevated tracking-wide uppercase text-sm cursor-pointer shadow-md hover:scale-105 active:scale-95"
+            >
+              <Calendar className="w-4 h-4 shrink-0" />
+              <span>Save the Date</span>
+            </a>
           </div>
         </div>
       )}
