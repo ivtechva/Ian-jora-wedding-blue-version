@@ -11,7 +11,7 @@ const FAQSection = () => {
     {
       question: "What is the dress code for the wedding?",
       answer:
-        "The dress code is Formal / Semi-Formal attire in our wedding shades of blue (Dusty Blue, Slate Blue, Soft Sky, Steel Blue). Gentlemen are requested to wear a classic suit & tie, tailored blazer, or long-sleeved dress shirt with slacks (please note: no Barong Tagalog). Ladies are invited to wear formal gowns, cocktail dresses, or dressy coordinates in blue tones. Please strictly avoid wearing slippers / flip-flops, sleepwear / loungewear, shorts, casual denim, or all-white/ivory dresses.",
+        "The dress code is Semi-Formal attire (intended for guests) in our wedding shades of blue (Dusty Blue, Slate Blue, Soft Sky, Steel Blue). Gentlemen are requested to wear long-sleeved dress shirts or collared shirts with trousers/slacks (blazers optional; please note: no Barong Tagalog). Ladies are invited to wear cocktail dresses, midi dresses, dressy pantsuits, or coordinated separates in blue tones. Please strictly avoid wearing slippers / flip-flops, sleepwear / loungewear, shorts, casual denim, or all-white/ivory dresses.",
     },
     {
       question: "Is there parking available at the venue?",

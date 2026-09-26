@@ -16,7 +16,7 @@ const AttireGuide = () => {
           Attire Guide
         </h2>
         <p className="font-serif text-xl md:text-2xl text-foreground/90 font-medium tracking-wide mb-3">
-          Formal / Semi-Formal Attire
+          Semi-Formal Attire (Intended for Guests)
         </p>
         <img 
           src={floralDivider} 
@@ -26,7 +26,7 @@ const AttireGuide = () => {
 
         <div className="card-garden rounded-2xl p-6 sm:p-8 md:p-12 shadow-sm">
           <p className="text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8 text-base md:text-lg">
-            We kindly request our beloved guests to dress in <strong className="text-foreground font-semibold">Formal or Semi-Formal</strong> attire in our wedding shades of blue to celebrate this momentous milestone with us.
+            We kindly request our beloved guests to dress in <strong className="text-foreground font-semibold">Semi-Formal</strong> attire in our wedding shades of blue to celebrate this momentous milestone with us.
           </p>
 
           {/* Attire Recommendations Grid */}
@@ -43,15 +43,15 @@ const AttireGuide = () => {
                 <ul className="text-muted-foreground text-sm space-y-2.5">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span><strong>Classic Suit & Tie</strong> or tailored blazer</span>
+                    <span><strong>Long-sleeved button-down dress shirts</strong> or collared shirts with slacks / dress trousers</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span><strong>Long-sleeved button-down dress shirts</strong> with formal trousers / slacks</span>
+                    <span><strong>Tailored blazer or suit jacket</strong> (tie is optional)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Formal leather shoes or dress shoes</span>
+                    <span>Leather dress shoes, smart loafers, or dress shoes</span>
                   </li>
                 </ul>
               </div>
@@ -69,15 +69,15 @@ const AttireGuide = () => {
                 <ul className="text-muted-foreground text-sm space-y-2.5">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Long or midi formal gowns or elegant cocktail dresses in blue tones</span>
+                    <span><strong>Cocktail dresses, midi dresses, or semi-formal gowns</strong> in blue tones</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Dressy pantsuits or formal coordinates</span>
+                    <span><strong>Dressy pantsuits, chic jumpsuits,</strong> or coordinated separates</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Comfortable heels, wedges, or formal flats suitable for garden grounds</span>
+                    <span>Comfortable heels, wedges, or dressy flats suitable for garden grounds</span>
                   </li>
                 </ul>
               </div>
