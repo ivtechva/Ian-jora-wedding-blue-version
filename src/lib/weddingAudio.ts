@@ -8,7 +8,7 @@ export interface AudioTrack {
   type: "preset" | "custom";
 }
 
-// Primary Wedding Playlist (loops continuously: Song 1 -> Song 2 -> Song 1 -> ...)
+// Primary Wedding Playlist (loops continuously 100% automatically: Song 1 -> Song 2 -> Song 1 -> ...)
 export const WEDDING_TRACKS: AudioTrack[] = [
   {
     id: "on-this-day",
@@ -56,11 +56,27 @@ class WeddingAudioController {
   private userInteracted: boolean = false;
   private playbackBlocked: boolean = false;
   private audioContext: AudioContext | null = null;
+  private isTransitioning: boolean = false;
 
   constructor() {
     if (typeof window !== "undefined") {
       this.initAudio();
       this.setupGlobalGestures();
+      this.preloadTracks();
+    }
+  }
+
+  private preloadTracks() {
+    try {
+      WEDDING_TRACKS.forEach((track) => {
+        const link = document.createElement("link");
+        link.rel = "preload";
+        link.as = "fetch";
+        link.href = track.src;
+        document.head.appendChild(link);
+      });
+    } catch {
+      // ignore
     }
   }
 
@@ -90,20 +106,21 @@ class WeddingAudioController {
     audio.addEventListener("play", () => {
       this.isPlaying = true;
       this.playbackBlocked = false;
+      this.isTransitioning = false;
       this.notify();
     });
 
     audio.addEventListener("pause", () => {
-      // When audio ends, ended will trigger nextTrack. If manually paused, isPlaying = false
-      if (!audio.ended) {
+      // If we are actively transitioning tracks or audio reached the end, do not mark as user paused
+      if (!audio.ended && !this.isTransitioning) {
         this.isPlaying = false;
         this.notify();
       }
     });
 
-    // Auto-advance to next song in the 2-song loop when current song ends
+    // 100% AUTOMATIC transition: When song finishes, immediately proceed to next song
     audio.addEventListener("ended", () => {
-      console.log("Song finished. Proceeding to next song in wedding loop...");
+      console.log("Track finished. Automatically proceeding to next track in 2-song loop...");
       this.nextTrack(true);
     });
 
@@ -111,7 +128,6 @@ class WeddingAudioController {
       // Fallback to root /wedding-song.mp3 if /audio/on-this-day.mp3 failed
       if (audio.src.includes("/audio/on-this-day.mp3")) {
         audio.src = "/wedding-song.mp3";
-        audio.load();
         if (this.userInteracted) {
           audio.play().catch(() => {});
         }
@@ -227,15 +243,40 @@ class WeddingAudioController {
     }
 
     if (this.audio) {
-      try {
-        this.audio.currentTime = 0;
-      } catch {
-        // ignore
-      }
+      this.isTransitioning = true;
       this.audio.src = track.src;
-      this.audio.load();
+
       if (autoPlay || this.isPlaying || this.userInteracted) {
-        this.forcePlay();
+        const playPromise = this.audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              this.isPlaying = true;
+              this.playbackBlocked = false;
+              this.isTransitioning = false;
+              this.notify();
+            })
+            .catch((err) => {
+              console.warn("Audio play delayed during transition, waiting for canplay:", err);
+              const onCanPlay = () => {
+                this.audio?.removeEventListener("canplay", onCanPlay);
+                this.audio
+                  ?.play()
+                  .then(() => {
+                    this.isPlaying = true;
+                    this.playbackBlocked = false;
+                    this.isTransitioning = false;
+                    this.notify();
+                  })
+                  .catch(() => {
+                    this.isTransitioning = false;
+                  });
+              };
+              this.audio?.addEventListener("canplay", onCanPlay, { once: true });
+            });
+        }
+      } else {
+        this.isTransitioning = false;
       }
     }
     this.notify();

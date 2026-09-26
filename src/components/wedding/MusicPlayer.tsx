@@ -253,11 +253,11 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
             )}
           </button>
 
-          {/* Next Song Button */}
+          {/* Next Song Button (Optional manual skip - auto-advances naturally) */}
           <button
             onClick={handleNextTrack}
-            aria-label="Skip to next wedding track"
-            title="Next Track"
+            aria-label="Skip to next song early (Plays automatically if not clicked)"
+            title="Skip to next song (Plays automatically)"
             className="p-1 rounded-full text-white/80 hover:text-amber-200 hover:bg-white/10 transition-colors cursor-pointer"
           >
             <SkipForward className="w-3.5 h-3.5" />
