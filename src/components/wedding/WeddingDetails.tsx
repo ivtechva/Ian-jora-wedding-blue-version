@@ -1,5 +1,5 @@
 import { Calendar, Clock } from "lucide-react";
-import floralDivider from "@/assets/floral-divider.png";
+import ijMonogram from "@/assets/ij-monogram.png";
 import { GOOGLE_CALENDAR_URL } from "@/lib/calendar";
 
 const WeddingDetails = () => {
@@ -25,9 +25,10 @@ const WeddingDetails = () => {
           Wedding Details
         </h2>
         <img 
-          src={floralDivider} 
-          alt="Decorative divider" 
-          className="w-40 mx-auto mb-12 opacity-70"
+          src={ijMonogram} 
+          alt="Ian & Joradyl Wedding Monogram" 
+          referrerPolicy="no-referrer"
+          className="w-64 sm:w-72 mx-auto mb-10 mix-blend-multiply"
         />
 
         <div className="grid md:grid-cols-2 gap-8">

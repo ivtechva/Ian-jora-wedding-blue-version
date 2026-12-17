@@ -69,7 +69,7 @@ const AttireGuide = () => {
                 <ul className="text-muted-foreground text-sm space-y-2.5">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span><strong>Cocktail dresses, midi dresses, or semi-formal gowns</strong> in blue tones</span>
+                    <span><strong>Cocktail dresses, midi dresses, or semi-formal gowns</strong> in solid blue tones (no floral dresses)</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -133,7 +133,11 @@ const AttireGuide = () => {
                 <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                 <span><strong>No Shorts or T-shirts:</strong> Kindly refrain from wearing casual denim, shorts, or graphic shirts.</span>
               </div>
-              <div className="flex items-start gap-2 sm:col-span-2">
+              <div className="flex items-start gap-2">
+                <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <span><strong>No Floral Dresses:</strong> Please strictly avoid wearing floral dresses or floral prints; solid blue tones are preferred.</span>
+              </div>
+              <div className="flex items-start gap-2">
                 <XCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                 <span><strong>Colors Reserved for the Bride:</strong> Please strictly avoid wearing all-white, ivory, or bridal cream dresses.</span>
               </div>
