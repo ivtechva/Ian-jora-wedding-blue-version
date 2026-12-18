@@ -414,7 +414,7 @@ export const ButterfliesAndFairies: React.FC = () => {
       size: 28,
       rotation: 5,
       color: "#f4ede2", // Pearl ivory
-      secondaryColor: "#a3b899",
+      secondaryColor: "#7198bf",
       direction: "right",
       hovering: false,
     },

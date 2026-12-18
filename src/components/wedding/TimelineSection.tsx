@@ -34,8 +34,18 @@ const TimelineSection = ({ onOpenGallery }: TimelineSectionProps) => {
   const photo2 = PRENUP_PHOTOS[1];
 
   return (
-    <section className="py-20 px-4 bg-section-sage">
-      <div className="max-w-5xl mx-auto">
+    <section className="relative py-20 px-4 bg-section-sage overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <img
+          src="/assets/aistudio/48c36ba9-f1c8-437d-b6cf-aa2f242ef274_df66859f.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-[50%_20%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#dde7f2]/62 via-[#dce6f2]/52 to-[#dde7f2]/65" />
+      </div>
+
+      <div className="max-w-5xl mx-auto relative z-10">
         <div className="text-center mb-14">
           <h2 className="font-script text-5xl md:text-6xl text-primary mb-4">
             Wedding Timeline

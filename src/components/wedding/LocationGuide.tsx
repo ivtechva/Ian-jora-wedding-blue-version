@@ -51,8 +51,18 @@ const LocationGuide = () => {
   ];
 
   return (
-    <section className="py-20 px-4 bg-section-cream">
-      <div className="max-w-4xl mx-auto">
+    <section className="relative py-20 px-4 bg-section-cream overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <img
+          src="/assets/aistudio/924044865_1177734875192349_2094538553221058633_n_52ca4c8e.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-[50%_24%]"
+        />
+        <div className="absolute inset-0 bg-[#f4f7fb]/58" />
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
         <div className="text-center mb-16">
           <h2 className="font-script text-5xl md:text-6xl text-primary mb-4">
             How to Get There

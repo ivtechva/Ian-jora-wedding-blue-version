@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Calendar } from "lucide-react";
-import heroImage from "@/assets/taiwan.jpg";
 import floralDivider from "@/assets/floral-divider.png";
 import { GOOGLE_CALENDAR_URL } from "@/lib/calendar";
 
@@ -54,6 +53,8 @@ const Butterfly = ({
   </div>
 );
 
+const DEFAULT_HERO_PHOTO = "/assets/aistudio/JECO0548_865debb6.JPG";
+
 const HeroSection = () => {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -62,32 +63,11 @@ const HeroSection = () => {
     seconds: 0,
   });
 
-  const [customPhoto] = useState<string | null>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        return localStorage.getItem("ian_joradyl_hero_photo");
-      } catch (e) {
-        console.warn("Could not load stored photo", e);
-      }
-    }
-    return null;
-  });
-
-  const [photoPosY] = useState<number>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const saved = localStorage.getItem("ian_joradyl_photo_pos_y");
-        if (saved) return Number(saved);
-      } catch (e) {
-        console.warn(e);
-      }
-    }
-    return 54; // 54% precisely aligns Ian & Joradyl's faces in center view
-  });
-
   const [textLayout] = useState<"bottom" | "center">(() => {
     if (typeof window !== "undefined") {
       try {
+        localStorage.removeItem("ian_joradyl_hero_photo");
+        localStorage.removeItem("ian_joradyl_photo_pos_y");
         const saved = localStorage.getItem("ian_joradyl_text_layout");
         if (saved === "bottom" || saved === "center") return saved;
       } catch (e) {
@@ -120,14 +100,10 @@ const HeroSection = () => {
       {/* Background Image: Real Couple Photo */}
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src={customPhoto || heroImage}
+          src={DEFAULT_HERO_PHOTO}
           alt="Ian and Joradyl wedding backdrop"
-          style={{
-            objectPosition: `50% ${photoPosY}%`,
-            transform: "scale(1.2)",
-            transformOrigin: "center 50%",
-          }}
-          className="w-full h-full object-cover transition-all duration-300 ease-out"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-[50%_22%] transition-all duration-300 ease-out"
         />
 
         {/* Ambient tint and bottom vignette so text is always crisp and readable */}

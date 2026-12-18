@@ -4,8 +4,17 @@
  const Footer = () => {
    return (
      <footer className="py-16 px-4 bg-primary text-primary-foreground relative overflow-hidden">
-       {/* Background pattern */}
-       <div className="absolute inset-0 opacity-5">
+       {/* Background photo & pattern */}
+       <div className="absolute inset-0 pointer-events-none">
+         <img
+           src="/assets/aistudio/4_fd309cc0.jpg"
+           alt=""
+           referrerPolicy="no-referrer"
+           className="w-full h-full object-cover object-[50%_38%] opacity-35 mix-blend-luminosity"
+         />
+         <div className="absolute inset-0 bg-primary/65" />
+       </div>
+       <div className="absolute inset-0 opacity-5 pointer-events-none">
          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,white_1px,transparent_1px)] bg-[length:30px_30px]" />
        </div>
  
@@ -35,7 +44,7 @@
          </div>
  
          <p className="mt-6 text-primary-foreground/50 text-sm">
-           #IanAndJoradyl2025
+           #IanAndJoradyl2027
          </p>
        </div>
      </footer>

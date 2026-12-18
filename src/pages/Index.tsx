@@ -30,7 +30,7 @@ const Index = () => {
       <VenueSection />
       <AttireGuide />
       <TimelineSection onOpenGallery={setGalleryIndex} />
-      <EntourageSection onOpenGallery={setGalleryIndex} />
+      <EntourageSection />
       <GiftGuide onOpenGallery={setGalleryIndex} />
       <LocationGuide />
       <FAQSection />

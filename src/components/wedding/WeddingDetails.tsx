@@ -19,8 +19,24 @@ const WeddingDetails = () => {
   ];
 
   return (
-    <section className="py-20 px-4 bg-section-cream">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="relative py-20 px-4 bg-section-cream overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <img
+          src="/assets/aistudio/Invitations_458847b9.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-[50%_60%]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 44%, rgba(247, 250, 253, 0.92) 0%, rgba(244, 247, 251, 0.68) 46%, rgba(235, 242, 249, 0.42) 100%)",
+          }}
+        />
+      </div>
+
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         <h2 className="font-script text-5xl md:text-6xl text-primary mb-4">
           Wedding Details
         </h2>

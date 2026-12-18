@@ -18,10 +18,10 @@ export const PRENUP_PHOTOS: PrenupPhoto[] = [
   },
   {
     id: "walk-through-meadow",
-    caption: "A Walk Through the Meadow",
+    caption: "Eyes Only For You",
     subtitle: "Prenup Photo 2",
     src: "/assets/aistudio/Whole_body_pic_side_2_8394e793.jpg",
-    slotLabel: "A Walk Through the Meadow",
+    slotLabel: "Eyes Only For You",
     objectPositionClass: "object-center",
   },
   {

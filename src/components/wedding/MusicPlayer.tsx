@@ -319,7 +319,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ autoPlayTrigger }) => 
                 )}
               </button>
               <div className="flex items-center gap-1 text-xs text-primary font-medium">
-                <Radio className={`w-3.5 h-3.5 ${isPlaying ? "text-green-600 animate-pulse" : "text-muted-foreground"}`} />
+                <Radio className={`w-3.5 h-3.5 ${isPlaying ? "text-primary animate-pulse" : "text-muted-foreground"}`} />
                 <span>{isPlaying ? "Currently Playing" : "Paused"}</span>
               </div>
             </div>

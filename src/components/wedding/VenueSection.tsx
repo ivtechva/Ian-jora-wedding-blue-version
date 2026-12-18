@@ -55,13 +55,23 @@ const VenueSection = () => {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
 
   return (
-    <section className="py-20 px-4 bg-section-sage" id="venues">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative py-20 px-4 bg-[#122334] overflow-hidden" id="venues">
+      <div className="absolute inset-0 pointer-events-none">
+        <img
+          src="/assets/aistudio/4_fd309cc0.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-[50%_35%]"
+        />
+        <div className="absolute inset-0 bg-[#0f1d2e]/56" />
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16">
-          <h2 className="font-script text-5xl md:text-6xl text-primary mb-4">
-            Ceremony & Reception
+          <h2 className="font-script text-5xl md:text-6xl text-white mb-4 drop-shadow-sm">
+            Ceremony &amp; Reception
           </h2>
-          <p className="text-muted-foreground font-serif text-lg max-w-2xl mx-auto">
+          <p className="text-white/85 font-serif text-lg max-w-2xl mx-auto">
             Join us as we celebrate our love in these beautiful venues
           </p>
         </div>
